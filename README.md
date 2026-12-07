@@ -1,6 +1,8 @@
 # kono_epp_client
 
 A simple EPP Client
+Protocol EPP 4.0.
+
 
 ## Deprecations
 

@@ -51,10 +51,7 @@ module KonoEppClient::Commands
         voice.text = options[:voice]
       end
 
-      if options[:fax]
-        fax = contact_create.add_element "contact:fax"
-        fax.text = options[:fax]
-      end
+      KonoEppClient.deprecator.warn("Fax is deprecated in EPP 4.0 version, remove them from your code") if options[:fax]
 
       email = contact_create.add_element "contact:email"
       email.text = options[:email]
@@ -71,18 +68,19 @@ module KonoEppClient::Commands
       publish = extension_create.add_element "extcon:consentForPublishing"
       publish.text = options[:publish] == "1" ? "true" : "false"
 
-      if options[:is_registrant]
-        extcon_registrant = extension_create.add_element "extcon:registrant"
+      raise "All contacts are Registrant in EPP 4.0 version, remove configuration" if options.key?(:is_registrant)
 
-        extcon_nationality = extcon_registrant.add_element "extcon:nationalityCode"
-        extcon_nationality.text = options[:nationality]
+      # Aggiunta delle informazioni di registrante per i contatti
+      extcon_registrant = extension_create.add_element "extcon:registrant"
 
-        extcon_entity = extcon_registrant.add_element "extcon:entityType"
-        extcon_entity.text = options[:entity_type]
+      extcon_nationality = extcon_registrant.add_element "extcon:nationalityCode"
+      extcon_nationality.text = options[:nationality]
 
-        extcon_regcode = extcon_registrant.add_element "extcon:regCode"
-        extcon_regcode.text = options[:reg_code]
-      end
+      extcon_entity = extcon_registrant.add_element "extcon:entityType"
+      extcon_entity.text = options[:entity_type]
+
+      extcon_regcode = extcon_registrant.add_element "extcon:regCode"
+      extcon_regcode.text = options[:reg_code]
     end
   end
 end

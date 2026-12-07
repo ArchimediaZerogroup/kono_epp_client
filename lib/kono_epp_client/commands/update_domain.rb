@@ -33,22 +33,19 @@ module KonoEppClient::Commands
           end
         end
 
-        if options[:add_admin]
-          domain_contact = domain_add.add_element "domain:contact", {"type" => "admin"}
-          domain_contact.text = options[:add_admin]
-        end
+        KonoEppClient.deprecator.warn("AdminContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:add_admin]
 
         if options[:add_status]
           domain_add.add_element "domain:status", {"s" => options[:add_status]}
         end
 
-        if options[:add_tech]
-          domain_contact = domain_add.add_element "domain:contact", {"type" => "tech"}
-          domain_contact.text = options[:add_tech]
-        end
+        KonoEppClient.deprecator.warn("TechContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:add_tech]
       end
 
-      if not options[:remove_nameservers].blank? or options[:remove_admin] or options[:remove_tech] or options[:remove_status]
+      KonoEppClient.deprecator.warn("AdminContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:remove_admin]
+      KonoEppClient.deprecator.warn("TechContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:remove_tech]
+
+      if not options[:remove_nameservers].blank? or options[:remove_status]
         # <domain:rem>
         domain_remove = domain_update.add_element "domain:rem"
 
@@ -63,19 +60,10 @@ module KonoEppClient::Commands
           end
         end
 
-        if options[:remove_admin]
-          domain_contact = domain_remove.add_element "domain:contact", {"type" => "admin"}
-          domain_contact.text = options[:remove_admin]
-        end
-
         if options[:remove_status]
           domain_remove.add_element "domain:status", {"s" => options[:remove_status]}
         end
 
-        if options[:remove_tech]
-          domain_contact = domain_remove.add_element "domain:contact", {"type" => "tech"}
-          domain_contact.text = options[:remove_tech]
-        end
       end
 
       # <domain:chg>

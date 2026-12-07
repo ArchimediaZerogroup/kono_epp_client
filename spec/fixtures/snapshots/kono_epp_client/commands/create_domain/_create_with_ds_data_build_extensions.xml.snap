@@ -18,8 +18,6 @@
           </domain:hostAttr>
         </domain:ns>
         <domain:registrant>RRR12</domain:registrant>
-        <domain:contact type="admin">AAAA12</domain:contact>
-        <domain:contact type="tech">TTT12</domain:contact>
         <domain:authInfo>
           <domain:pw>WWW-test-it</domain:pw>
         </domain:authInfo>

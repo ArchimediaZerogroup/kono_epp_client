@@ -30,11 +30,8 @@ module KonoEppClient::Commands
       domain_registrant = domain_create.add_element "domain:registrant"
       domain_registrant.text = options[:registrant]
 
-      domain_contact = domain_create.add_element "domain:contact", {"type" => "admin"}
-      domain_contact.text = options[:admin]
-
-      domain_contact = domain_create.add_element "domain:contact", {"type" => "tech"}
-      domain_contact.text = options[:tech]
+      KonoEppClient.deprecator.warn("AdminContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:admin]
+      KonoEppClient.deprecator.warn("TechContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:tech]
 
       domain_authinfo = domain_create.add_element "domain:authInfo"
 
