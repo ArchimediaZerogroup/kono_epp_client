@@ -16,7 +16,7 @@ Gem::Specification.new do |s|
     `git ls-files -z`.split("\x0").reject do |f|
       (File.expand_path(f) == __FILE__) ||
         f.start_with?(*[
-          "bin/", "test/", "spec/", "features/",
+          "bin/", "test/", "spec/", "features/", "docs/",
           ".git", ".gitlab-ci.yml", "appveyor", "Gemfile",
           "cog.toml", "docker-compose.yml", "Dockerfile",
           ".rspec", ".rubocop.yml"
