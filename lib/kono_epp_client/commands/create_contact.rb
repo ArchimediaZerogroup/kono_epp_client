@@ -51,8 +51,6 @@ module KonoEppClient::Commands
         voice.text = options[:voice]
       end
 
-      KonoEppClient.deprecator.warn("Fax is deprecated in EPP 4.0 version, remove them from your code") if options[:fax]
-
       email = contact_create.add_element "contact:email"
       email.text = options[:email]
 
@@ -67,8 +65,6 @@ module KonoEppClient::Commands
 
       publish = extension_create.add_element "extcon:consentForPublishing"
       publish.text = options[:publish] == "1" ? "true" : "false"
-
-      raise "All contacts are Registrant in EPP 4.0 version, remove configuration" if options.key?(:is_registrant)
 
       # Aggiunta delle informazioni di registrante per i contatti
       extcon_registrant = extension_create.add_element "extcon:registrant"

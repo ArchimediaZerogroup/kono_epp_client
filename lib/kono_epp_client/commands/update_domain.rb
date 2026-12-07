@@ -33,17 +33,12 @@ module KonoEppClient::Commands
           end
         end
 
-        KonoEppClient.deprecator.warn("AdminContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:add_admin]
 
         if options[:add_status]
           domain_add.add_element "domain:status", {"s" => options[:add_status]}
         end
 
-        KonoEppClient.deprecator.warn("TechContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:add_tech]
       end
-
-      KonoEppClient.deprecator.warn("AdminContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:remove_admin]
-      KonoEppClient.deprecator.warn("TechContact is deprecated in EPP 4.0 version, remove them from your code and use only registrant contact") if options[:remove_tech]
 
       if not options[:remove_nameservers].blank? or options[:remove_status]
         # <domain:rem>
