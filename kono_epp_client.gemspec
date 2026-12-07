@@ -31,6 +31,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'rexml'
   s.add_dependency 'nokogiri', '>= 1.10'
   s.add_dependency 'zeitwerk'
+  s.add_dependency 'pstore' if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('4.0')
 
   s.add_development_dependency "rspec"
   s.add_development_dependency "super_diff"
