@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 3.0.0 - 2026-12-07
+#### Features
+- <span style="background-color: #d73a49; color: white; padding: 2px 6px; border-radius: 3px; font-weight: bold; font-size: 0.85em;">BREAKING</span>Upgrade protocol to EPP 4.0 (#5) - (b1f2e44) - Marino Bonetti
+#### Miscellaneous Chores
+- Remove old cog config - (6d14b73) - Marino Bonetti
+
+- - -
+
 ## 2.0.1 - 2025-03-24
 #### Bug Fixes
 - Remove puts - (0abdc95) - Marino Bonetti
