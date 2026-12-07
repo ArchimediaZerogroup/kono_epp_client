@@ -74,11 +74,6 @@ module KonoEppClient::Commands
         voice.text = options[:voice]
       end
 
-      if options[:fax]
-        fax = contact_chg.add_element "contact:fax"
-        fax.text = options[:fax]
-      end
-
       if options[:email]
         email = contact_chg.add_element "contact:email"
         email.text = options[:email]
@@ -98,18 +93,6 @@ module KonoEppClient::Commands
           publish.text = options[:publish]
         end
 
-        if options[:becomes_registrant]
-          extcon_registrant = extension_update.add_element "extcon:registrant"
-
-          extcon_nationality = extcon_registrant.add_element "extcon:nationalityCode"
-          extcon_nationality.text = options[:nationality]
-
-          extcon_entity = extcon_registrant.add_element "extcon:entityType"
-          extcon_entity.text = options[:entity_type]
-
-          extcon_regcode = extcon_registrant.add_element "extcon:regCode"
-          extcon_regcode.text = options[:reg_code]
-        end
       end
     end
   end

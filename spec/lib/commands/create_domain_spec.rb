@@ -13,8 +13,6 @@ RSpec.describe KonoEppClient::Commands::CreateDomain do
          ["ns3.foo.com"]],
       # contacts
       registrant: "RRR12",
-      admin: "AAAA12",
-      tech: "TTT12",
       authinfo: "WWW-test-it"
     }
   }

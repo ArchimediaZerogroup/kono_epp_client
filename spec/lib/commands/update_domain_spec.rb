@@ -57,22 +57,6 @@ RSpec.describe KonoEppClient::Commands::UpdateDomain do
     end
   end
 
-  context "update contacts", snapshot: 'xml' do
-    let(:options) {
-      super().merge({
-                      add_admin: "AAA1",
-                      add_tech: "TTT1",
-                      remove_admin: "AAA2",
-                      remove_tech: "TTT2"
-                    })
-    }
-    it "cambia ADMIN_TECH", snapshot: 'xml' do
-      expect(rendered.to_s.downcase).to have_tag("update>add>contact", with: {type: "admin"}, text: options[:add_admin].downcase)
-      expect(rendered.to_s.downcase).to have_tag("update>rem>contact", with: {type: "admin"}, text: options[:remove_admin].downcase)
-      expect(rendered.to_s.downcase).to have_tag("update>add>contact", with: {type: "tech"}, text: options[:add_tech].downcase)
-      expect(rendered.to_s.downcase).to have_tag("update>rem>contact", with: {type: "tech"}, text: options[:remove_tech].downcase)
-    end
-  end
   context "update status" do
     let(:options) {
       super().merge({

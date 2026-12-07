@@ -30,12 +30,6 @@ module KonoEppClient::Commands
       domain_registrant = domain_create.add_element "domain:registrant"
       domain_registrant.text = options[:registrant]
 
-      domain_contact = domain_create.add_element "domain:contact", {"type" => "admin"}
-      domain_contact.text = options[:admin]
-
-      domain_contact = domain_create.add_element "domain:contact", {"type" => "tech"}
-      domain_contact.text = options[:tech]
-
       domain_authinfo = domain_create.add_element "domain:authInfo"
 
       domain_pw = domain_authinfo.add_element "domain:pw"
