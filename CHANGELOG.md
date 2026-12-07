@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file. See [conven
 - <span style="background-color: #d73a49; color: white; padding: 2px 6px; border-radius: 3px; font-weight: bold; font-size: 0.85em;">BREAKING</span>Upgrade protocol to EPP 4.0 (#5) - (b1f2e44) - Marino Bonetti
 #### Miscellaneous Chores
 - Remove old cog config - (6d14b73) - Marino Bonetti
+#### BREAKING CHANGES
+- Upgrade protocol to EPP 4.0
+- Remove Support for Ruby <= 3.2
 
 - - -
 
